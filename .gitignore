@@ -1,6 +1,14 @@
 node_modules/
 dist/
-src-tauri/target/
-src-tauri/gen/
+target/
+gen/
 *.log
 .DS_Store
+# Android / iOS
+.gradle/
+build/
+local.properties
+*.iml
+.idea/
+xcuserdata/
+DerivedData/
