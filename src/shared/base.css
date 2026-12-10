@@ -1,0 +1,70 @@
+/* Keyflow design tokens: monochrome surfaces, one violet-blue accent. */
+:root {
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI Variable Text", "Segoe UI", Inter, system-ui, sans-serif;
+  --mono: ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, monospace;
+  --radius-lg: 14px;
+  --radius: 10px;
+  --radius-sm: 7px;
+  --ease: cubic-bezier(.2, .8, .2, 1);
+
+  --accent: #6d5cf6;
+  --accent-2: #4f8cff;
+  --accent-soft: rgba(109, 92, 246, .12);
+  --accent-ink: #5b4ae0;
+  --gradient: linear-gradient(135deg, #8b5cf6 0%, #4f8cff 100%);
+
+  --bg: #ffffff;
+  --bg-elev: rgba(255, 255, 255, .92);
+  --bg-sunken: #f5f5f7;
+  --bg-hover: rgba(0, 0, 0, .045);
+  --border: rgba(0, 0, 0, .08);
+  --border-strong: rgba(0, 0, 0, .14);
+  --text: #1d1d1f;
+  --text-2: #6e6e73;
+  --text-3: #a1a1a6;
+  --del: #b42318;
+  --del-bg: rgba(180, 35, 24, .08);
+  --ok: #1f8a4c;
+  --shadow: 0 0 0 .5px rgba(0, 0, 0, .12), 0 12px 32px rgba(0, 0, 0, .16), 0 2px 6px rgba(0, 0, 0, .08);
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  --accent: #8b7bff;
+  --accent-2: #6aa1ff;
+  --accent-soft: rgba(139, 123, 255, .18);
+  --accent-ink: #b3a8ff;
+  --bg: #1c1c1e;
+  --bg-elev: rgba(36, 36, 40, .94);
+  --bg-sunken: #151517;
+  --bg-hover: rgba(255, 255, 255, .07);
+  --border: rgba(255, 255, 255, .09);
+  --border-strong: rgba(255, 255, 255, .16);
+  --text: #f5f5f7;
+  --text-2: #a1a1a6;
+  --text-3: #6e6e73;
+  --del: #ff8a80;
+  --del-bg: rgba(255, 138, 128, .12);
+  --ok: #4cc38a;
+  --shadow: 0 0 0 .5px rgba(255, 255, 255, .12), 0 14px 36px rgba(0, 0, 0, .5), 0 2px 8px rgba(0, 0, 0, .35);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  font: 13px/1.45 var(--font);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+  -webkit-user-select: none;
+  user-select: none;
+  cursor: default;
+}
+button { font: inherit; color: inherit; }
+kbd {
+  font: 11px/1 var(--font);
+  padding: 2px 5px;
+  border-radius: 4px;
+  background: var(--bg-hover);
+  border: .5px solid var(--border);
+  color: var(--text-2);
+}
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
