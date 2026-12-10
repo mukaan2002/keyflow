@@ -4,7 +4,8 @@ import KeyflowCore
 
 /// Settings and the API key, shared by the app and the keyboard through an App Group and a shared Keychain group.
 enum SharedStore {
-    static let appGroup = "group.app.keyflow"
+    /// From Info.plist (group.$(KEYFLOW_ID)), so changing KEYFLOW_ID in project.yml is enough.
+    static let appGroup = Bundle.main.object(forInfoDictionaryKey: "KeyflowAppGroup") as? String ?? "group.com.example.keyflow"
     static let defaults = UserDefaults(suiteName: appGroup) ?? .standard
 
     // MARK: Settings

@@ -187,6 +187,7 @@ struct ContentView: View {
     /// True when Keyflow is in the user's keyboard list (best effort; iOS has no public API for this).
     static func isKeyboardEnabled() -> Bool {
         let ids = UserDefaults.standard.object(forKey: "AppleKeyboards") as? [String] ?? []
-        return ids.contains { $0.hasPrefix("app.keyflow") }
+        let me = Bundle.main.bundleIdentifier ?? "keyflow"
+        return ids.contains { $0.hasPrefix(me) }
     }
 }

@@ -1,7 +1,7 @@
 # Generate the Xcode project with: brew install xcodegen && xcodegen
 name: Keyflow
 options:
-  bundleIdPrefix: app.keyflow
+  bundleIdPrefix: com.example
   deploymentTarget:
     iOS: "16.0"
   createIntermediateGroups: true
@@ -13,6 +13,9 @@ settings:
     # Set your team here (or in Xcode › Signing & Capabilities) before running on a device.
     DEVELOPMENT_TEAM: ""
     CODE_SIGN_STYLE: Automatic
+    # Change this to something unique to you, e.g. com.yourname.keyflow, then run xcodegen again.
+    # It sets the app id, the keyboard id, the App Group and the shared Keychain group.
+    KEYFLOW_ID: com.example.keyflow
 packages:
   KeyflowCore:
     path: KeyflowCore
@@ -31,7 +34,7 @@ targets:
         embed: true
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: app.keyflow
+        PRODUCT_BUNDLE_IDENTIFIER: $(KEYFLOW_ID)
         TARGETED_DEVICE_FAMILY: "1,2"
         GENERATE_INFOPLIST_FILE: NO
     info:
@@ -41,12 +44,13 @@ targets:
         UILaunchScreen: {}
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
         ITSAppUsesNonExemptEncryption: false
-        KeyflowKeychainGroup: $(AppIdentifierPrefix)app.keyflow.shared
+        KeyflowKeychainGroup: $(AppIdentifierPrefix)$(KEYFLOW_ID).shared
+        KeyflowAppGroup: group.$(KEYFLOW_ID)
     entitlements:
       path: App/Keyflow.entitlements
       properties:
-        com.apple.security.application-groups: [group.app.keyflow]
-        keychain-access-groups: [$(AppIdentifierPrefix)app.keyflow.shared]
+        com.apple.security.application-groups: [group.$(KEYFLOW_ID)]
+        keychain-access-groups: [$(AppIdentifierPrefix)$(KEYFLOW_ID).shared]
   KeyflowKeyboard:
     type: app-extension
     platform: iOS
@@ -59,14 +63,15 @@ targets:
       - package: KeyflowCore
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: app.keyflow.keyboard
+        PRODUCT_BUNDLE_IDENTIFIER: $(KEYFLOW_ID).keyboard
         TARGETED_DEVICE_FAMILY: "1,2"
         GENERATE_INFOPLIST_FILE: NO
     info:
       path: Keyboard/Info.plist
       properties:
         CFBundleDisplayName: Keyflow
-        KeyflowKeychainGroup: $(AppIdentifierPrefix)app.keyflow.shared
+        KeyflowKeychainGroup: $(AppIdentifierPrefix)$(KEYFLOW_ID).shared
+        KeyflowAppGroup: group.$(KEYFLOW_ID)
         NSExtension:
           NSExtensionPointIdentifier: com.apple.keyboard-service
           NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).KeyboardViewController
@@ -79,8 +84,8 @@ targets:
     entitlements:
       path: Keyboard/KeyflowKeyboard.entitlements
       properties:
-        com.apple.security.application-groups: [group.app.keyflow]
-        keychain-access-groups: [$(AppIdentifierPrefix)app.keyflow.shared]
+        com.apple.security.application-groups: [group.$(KEYFLOW_ID)]
+        keychain-access-groups: [$(AppIdentifierPrefix)$(KEYFLOW_ID).shared]
 schemes:
   Keyflow:
     build:

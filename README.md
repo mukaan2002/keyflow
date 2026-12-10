@@ -48,13 +48,13 @@ Requirements: a Mac with Xcode 16+, and [XcodeGen](https://github.com/yonaskolb/
 
 ```sh
 cd ios
+# First set KEYFLOW_ID in project.yml to something unique, e.g. com.yourname.keyflow
 xcodegen                     # creates Keyflow.xcodeproj
 open Keyflow.xcodeproj
 ```
 
 1. In Xcode, select the **Keyflow** and **KeyflowKeyboard** targets and set your Team under Signing & Capabilities.
-   With a paid developer account, change the bundle ids (`app.keyflow`, `app.keyflow.keyboard`), App Group
-   (`group.app.keyflow`) and keychain group if those are taken.
+   `KEYFLOW_ID` sets the app id, keyboard id, App Group and Keychain group in one place.
 2. Run the **Keyflow** scheme on your iPhone.
 3. On the phone: Settings › General › Keyboard › Keyboards › Add New Keyboard › Keyflow, then tap Keyflow and turn
    on **Allow Full Access** (needed for the network).
